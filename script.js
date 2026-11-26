@@ -1,0 +1,443 @@
+let currentSection = 1;
+const totalSections = 13;
+
+const sectionWeights = {
+    1: 5, 2: 10, 3: 10, 4: 15, 5: 10, 6: 10,
+    7: 15, 8: 10, 9: 10, 10: 10, 11: 5, 12: 5
+};
+
+const sectionQuestions = {
+    2: [ { id: "soat", text: "SOAT" }, { id: "propertyCard", text: "Tarjeta Propiedad" }, { id: "accidentsReported", text: "Siniestros" }, { id: "techReview", text: "Tecnomecánica" }, { id: "hasInsurance", text: "Aseguradora" } ],
+    4: [ { id: "engineOilLeak", text: "Fuga Aceite Motor" }, { id: "transmissionOilLeak", text: "Fuga Aceite Caja" }, { id: "coolantLeak", text: "Fuga Refrigerante" }, { id: "brakeFluidLeak", text: "Fuga Líq. Freno" }, { id: "powerSteeringLeak", text: "Fuga Dir. Hidráulica" }, { id: "differentialLeak", text: "Fuga Diferencial" } ],
+    5: [ { id: "frontWindshield", text: "Panorámico Del." }, { id: "rearWindshield", text: "Panorámico Tras." }, { id: "windows", text: "Vidrios" }, { id: "wipers", text: "Plumillas" }, { id: "rightHeadlight", text: "Farola Der." }, { id: "leftHeadlight", text: "Farola Izq." }, { id: "rightBrakeLight", text: "Stop Der." }, { id: "leftBrakeLight", text: "Stop Izq." }, { id: "horn", text: "Bocina" }, { id: "battery", text: "Batería" }, { id: "fuses", text: "Fusibles" }, { id: "alternator", text: "Alternador" } ],
+    6: [ { id: "leftFender", text: "Guardafango Izq. Tras." }, { id: "rightFender", text: "Guardafango Der. Tras." }, { id: "rightSide", text: "Guardafango Izq. Del." }, { id: "leftSide", text: "Guardafango Der. Del." }, { id: "leftRearDoor", text: "Puerta Tras. Der." }, { id: "rightRearDoor", text: "Puerta Tras. Izq." }, { id: "rightFrontDoor", text: "Puerta Del. Der." }, { id: "leftFrontDoor", text: "Puerta Del. Izq." }, { id: "rightRunningBoard", text: "Puerta Baúl" }, { id: "hood", text: "Capó" }, { id: "leftRunningBoard", text: "Estribo Izq. Del." }, { id: "rightRearRunningBoard", text: "Estribo Der. Tras." }, { id: "frontBumper", text: "Defensa Del." }, { id: "rearBumper", text: "Defensa Tras." }, { id: "roof", text: "Techo" } ],
+    7: [ { id: "cylinderCompression", text: "Compresión" }, { id: "obdScan", text: "Escaneo OBD-II" } ],
+    8: [ { id: "frontTires", text: "Llantas Del." }, { id: "rearTires", text: "Llantas Tras." }, { id: "spareTire", text: "Repuesto" }, { id: "tireWear", text: "Desgaste" }, { id: "rimsCondition", text: "Rines" } ],
+    9: [ { id: "brakePads", text: "Pastillas" }, { id: "brakeDiscs", text: "Discos" }, { id: "frontShocks", text: "Amort. Del." }, { id: "rearShocks", text: "Amort. Tras." }, { id: "axleTips", text: "Puntas Ejes" }, { id: "axles", text: "Axiales" }, { id: "terminals", text: "Terminales" }, { id: "ballJoints", text: "Rótulas" }, { id: "bushings", text: "Bujes" }, { id: "controlArms", text: "Tijeras" }, { id: "steeringBox", text: "Caja Dir." }, { id: "bearings", text: "Rodamientos" }, { id: "chassis", text: "Chasís" } ],
+    10: [ { id: "heating", text: "Calefacción" }, { id: "ac", text: "Aire Acond." }, { id: "radio", text: "Radio" }, { id: "alarm", text: "Alarma" }, { id: "upholstery", text: "Tapicería" }, { id: "dashboard", text: "Tablero" }, { id: "dashboardLights", text: "Luces Tablero" }, { id: "interiorLights", text: "Luces Int." }, { id: "seatBelts", text: "Cinturones" }, { id: "mirrors", text: "Espejos" }, { id: "powerWindows", text: "Elevavidrios" }, { id: "locks", text: "Seguros" } ],
+    11: [ { id: "speakers", text: "Parlantes" }, { id: "powerPlant", text: "Planta" }, { id: "steeringWheel", text: "Timón" }, { id: "luxuryRims", text: "Rines Lujo" }, { id: "safetyFilm", text: "Película Seg." } ],
+    12: [ { id: "acceleration", text: "Aceleración" }, { id: "handling", text: "Maniobrabilidad" }, { id: "alignment", text: "Alineación" }, { id: "braking", text: "Frenado" }, { id: "clutch", text: "Embrague" }, { id: "gearboxEngine", text: "Caja-Motor" }, { id: "vibrations", text: "Vibraciones" } ]
+};
+
+const sectionIcons = {
+    2: "fa-file-contract", 4: "fa-tint", 5: "fa-bolt", 6: "fa-car-side",
+    7: "fa-cogs", 8: "fa-circle-notch", 9: "fa-wrench", 10: "fa-chair",
+    11: "fa-star", 12: "fa-road"
+};
+
+function getCurrentDateTime() {
+    return new Date().toLocaleString('es-CO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+}
+function sanitizeText(text) {
+    if (!text) return '';
+    const div = document.createElement('div'); div.textContent = text; return div.innerHTML;
+}
+function formatCurrency(value) {
+    if (!value || isNaN(value)) return '$0';
+    return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(value);
+}
+
+function nextSection(sectionNumber) {
+    document.getElementById(`section-${currentSection}`).classList.remove('active');
+    document.getElementById(`section-${sectionNumber}`).classList.add('active');
+    currentSection = sectionNumber;
+    document.getElementById('progressBar').style.width = `${(sectionNumber / totalSections) * 100}%`;
+}
+function backToForm() {
+    if (confirm('¿Volver al formulario? Perderá el informe.')) {
+        document.getElementById('finalReport').style.display = 'none';
+        document.getElementById('evaluationForm').style.display = 'block';
+        document.getElementById('finalReport').innerHTML = '';
+        window.scrollTo(0, 0);
+    }
+}
+
+// Validación modificada: Desbloqueada para pruebas
+function validateSection(section) {
+    // Si quieres volver a bloquear, simplemente cambia esta función por la original.
+    if (section < totalSections) {
+        nextSection(section + 1);
+    } else {
+        generateReport();
+    }
+}
+
+function calculateScores() {
+    const scores = {};
+    for (const sectionId in sectionQuestions) {
+        let total = 0, ans = 0;
+        sectionQuestions[sectionId].forEach(q => {
+            const el = document.getElementById(q.id);
+            if (!el) return;
+            const v = el.value;
+            if (v === 'Bueno' || v === 'Sí') { total += 100; ans++; }
+            else if (v === 'Regular') { total += 60; ans++; }
+            else if (v === 'Malo' || v === 'No') { total += 0; ans++; }
+        });
+        scores[sectionId] = ans > 0 ? Math.round(total / ans) : 0;
+    }
+    return scores;
+}
+function calculateGlobalScore(scores) {
+    let tw = 0, twt = 0, penalty = 0;
+    const isChassisBad = document.getElementById('chassis').value === 'Malo';
+    for (const s in scores) {
+        if (sectionWeights[s]) {
+            let sc = scores[s];
+            if ((s == 4 || s == 7) && sc < 50) { sc -= 30; penalty += 15; }
+            tw += sc * sectionWeights[s]; twt += sectionWeights[s];
+        }
+    }
+    if (isChassisBad) return 65;
+    return Math.max(0, Math.round(tw / twt) - penalty);
+}
+
+function generateReport() {
+    document.getElementById('evaluationForm').style.display = 'none';
+    document.getElementById('finalReport').style.display = 'block';
+
+    const v = {
+        brand: sanitizeText(document.getElementById('vehicleBrand').value) || '—',
+        line: sanitizeText(document.getElementById('vehicleLine').value) || '—',
+        model: sanitizeText(document.getElementById('vehicleModel').value) || '—',
+        plate: sanitizeText(document.getElementById('vehiclePlate').value) || '—',
+        chassis: sanitizeText(document.getElementById('vehicleChassis').value) || '—',
+        motor: sanitizeText(document.getElementById('vehicleMotor').value) || '—',
+        mileage: sanitizeText(document.getElementById('vehicleMileage').value) || '—',
+        color: sanitizeText(document.getElementById('vehicleColor').value) || '—',
+        obs: sanitizeText(document.getElementById('observations').value) || 'Sin observaciones.'
+    };
+
+    const scores = calculateScores();
+    const global = calculateGlobalScore(scores);
+    const isOk = global >= 75;
+    
+    const market = parseFloat(document.getElementById('marketValue').value.replace(/[^0-9.]/g, '')) || 0;
+    const fase = parseFloat(document.getElementById('fasecoldaValue').value.replace(/[^0-9.]/g, '')) || 0;
+    const expert = parseFloat(document.getElementById('expertValue').value.replace(/[^0-9.]/g, '')) || 0;
+    const maxVal = Math.max(market, fase, expert) || 1;
+
+    const makeEvalCard = (secId, title) => {
+        const score = scores[secId] || 0;
+        let colorClass = score >= 75 ? 'good' : (score >= 50 ? 'reg' : 'bad');
+        const r = 16, c = 2 * Math.PI * r;
+        const offset = c - (score / 100) * c;
+
+        const items = sectionQuestions[secId].map(q => {
+            const val = document.getElementById(q.id).value;
+            let badgeClass = 'na', sym = '-';
+            if (val === 'Bueno' || val === 'Sí') { badgeClass = 'good'; sym = '✓'; }
+            else if (val === 'Regular') { badgeClass = 'reg'; sym = '~'; }
+            else if (val === 'Malo' || val === 'No') { badgeClass = 'bad'; sym = '✗'; }
+            return `<div class="eval-item"><span class="eval-item-name">${q.text}</span><span class="eval-badge ${badgeClass}">${sym}</span></div>`;
+        }).join('');
+
+        let imageHtml = '';
+        if (secId === 7) imageHtml = `<div class="eval-image-fixed"><img src="Imagenmotor.png" alt="Motor"></div>`;
+        if (secId === 9) imageHtml = `<div class="eval-image-fixed"><img src="Imagensuspension.png" alt="Suspensión"></div>`;
+        if (secId === 8) imageHtml = `<div class="eval-image-fixed"><img src="Imagenllantas.png" alt="Llantas"></div>`;
+
+        return `
+            <div class="eval-card">
+                <div class="eval-header">
+                    <div class="eval-header-title"><i class="fas ${sectionIcons[secId]} car-icon"></i> ${title}</div>
+                    <div class="eval-score ${colorClass}">${score}%</div>
+                </div>
+                ${imageHtml}
+                <div class="eval-list">${items}</div>
+                <div class="eval-footer">
+                    <div class="gauge-circle">
+                        <svg><circle class="bg" cx="22" cy="22" r="${r}"></circle><circle class="fill ${colorClass}" cx="22" cy="22" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"></circle></svg>
+                    </div>
+                    <span style="font-size:12px; color:#666; font-weight:600;">Nivel de cumplimiento</span>
+                </div>
+            </div>`;
+    };
+
+    const html = `
+        <!-- HEADER NEGRO CON LOGO -->
+        <div class="report-header">
+            <div class="header-brand">
+                <img src="Logoperitajeya.png" alt="Logo Peritajes Ya" onerror="this.style.display='none'">
+            </div>
+            <div class="header-meta">
+                <strong>Informe Técnico #${Math.floor(Math.random() * 10000)}</strong>
+                ${getCurrentDateTime()}
+            </div>
+        </div>
+
+        <!-- DASHBOARD RÁPIDO (Alertas en negro) -->
+        <div class="alert-grid">
+            <div class="alert-box">
+                <h3>Identificación del Vehículo</h3>
+                <div class="alert-content">
+                    <i class="fas fa-car icon" style="color:#555;"></i>
+                    <div class="text">
+                        <strong>Placa:</strong> ${v.plate}<br>
+                        <strong>Vehículo:</strong> ${v.brand} ${v.line}<br>
+                        <strong>Modelo:</strong> ${v.model} | <strong>Km:</strong> ${v.mileage}
+                    </div>
+                </div>
+            </div>
+            <div class="alert-box">
+                <h3>Estado General</h3>
+                <div class="alert-content" style="border-left: 4px solid ${isOk ? 'var(--good)' : 'var(--bad)'}; padding-left: 15px;">
+                    <i class="fas ${isOk ? 'fa-check-circle' : 'fa-exclamation-triangle'} icon" style="color:${isOk ? 'var(--good)' : 'var(--bad)'};"></i>
+                    <div class="text">
+                        <strong>${isOk ? 'APROBADO' : 'NO APROBADO'}</strong><br>
+                        ${isOk ? 'Cumple con los estándares mínimos.' : 'Requiere revisión detallada.'}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATOS TÉCNICOS Y DOCUMENTACIÓN + FOTOS -->
+        <div class="report-section">
+            <div class="section-header"><div class="icon-bg"><i class="fas fa-info-circle"></i></div><h2>Ficha Técnica</h2></div>
+            <div class="data-table-container" style="margin-bottom:30px;">
+                <table class="data-table">
+                    <tr><th>Marca</th><td>${v.brand}</td></tr>
+                    <tr><th>Línea</th><td>${v.line}</td></tr>
+                    <tr><th>Modelo</th><td>${v.model}</td></tr>
+                    <tr><th>Color</th><td>${v.color}</td></tr>
+                </table>
+                <table class="data-table">
+                    <tr><th>No. Chasis</th><td>${v.chassis}</td></tr>
+                    <tr><th>No. Motor</th><td>${v.motor}</td></tr>
+                    <tr><th>Placa</th><td><span style="background:var(--primary);color:#fff;padding:2px 8px;border-radius:4px;font-weight:bold;">${v.plate}</span></td></tr>
+                    <tr><th>Kilometraje</th><td>${v.mileage} km</td></tr>
+                </table>
+            </div>
+
+            <!-- FOTOS Y DOCUMENTACIÓN LADO A LADO -->
+            <div class="top-grid-layout">
+                <div>
+                    <div class="section-header" style="margin-bottom:15px; margin-top:10px;"><div class="icon-bg" style="background:var(--primary);"><i class="fas fa-camera"></i></div><h2 style="font-size:16px;">Registro Fotográfico</h2></div>
+                    <div class="photos-grid-report">
+                        <div class="report-photo-box"><img src="#" id="reportPhotoFront" alt="Frontal"></div>
+                        <div class="report-photo-box"><img src="#" id="reportPhotoSide" alt="Lateral"></div>
+                        <div class="report-photo-box"><img src="#" id="reportPhotoRear" alt="Trasera"></div>
+                        <div class="report-photo-box"><img src="#" id="reportPhotoEngine" alt="Motor"></div>
+                    </div>
+                </div>
+                <div>
+                    ${makeEvalCard(2, 'Documentación')}
+                </div>
+            </div>
+        </div>
+
+        <!-- VALORES DE MERCADO -->
+        <div class="report-section" style="background:#f8fafc;">
+            <div class="section-header"><div class="icon-bg" style="background:#111;"><i class="fas fa-chart-bar"></i></div><h2>Valor de Mercado</h2></div>
+            <div class="market-values">
+                <div class="market-card">
+                    <div class="title">Revista Motor</div>
+                    <div class="value">${formatCurrency(market)}</div>
+                    <div class="market-bar"><div class="market-bar-fill" id="barM"></div></div>
+                </div>
+                <div class="market-card">
+                    <div class="title">Fasecolda</div>
+                    <div class="value">${formatCurrency(fase)}</div>
+                    <div class="market-bar"><div class="market-bar-fill" id="barF"></div></div>
+                </div>
+                <div class="market-card">
+                    <div class="title">Peritajes Ya</div>
+                    <div class="value">${formatCurrency(expert)}</div>
+                    <div class="market-bar"><div class="market-bar-fill" id="barE"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVALUACIÓN DETALLADA -->
+        <div class="report-section">
+            <div class="section-header"><div class="icon-bg"><i class="fas fa-clipboard-list"></i></div><h2>Sistemas Evaluados</h2></div>
+            <div class="evaluation-grid">
+                ${makeEvalCard(4, 'Fugas de Fluidos')}
+                ${makeEvalCard(7, 'Estado del Motor')}
+                ${makeEvalCard(9, 'Tren Delantero / Suspensión')}
+                ${makeEvalCard(5, 'Sistema Eléctrico')}
+                ${makeEvalCard(6, 'Inspección Visual / Carrocería')}
+                ${makeEvalCard(8, 'Llantas')}
+                ${makeEvalCard(10, 'Interior')}
+                ${makeEvalCard(12, 'Prueba de Ruta')}
+                ${makeEvalCard(11, 'Accesorios')}
+            </div>
+        </div>
+
+        <!-- OBSERVACIONES -->
+        <div class="report-section" style="background:#111; color:#fff; border:none;">
+            <div class="section-header"><div class="icon-bg" style="background:var(--primary);"><i class="fas fa-comment-dots"></i></div><h2 style="color:#fff;">Observaciones del Perito</h2></div>
+            <p style="font-size:15px; line-height:1.6; color:#ddd;">${v.obs}</p>
+        </div>
+
+        <!-- NUEVO RESULTADO GLOBAL -->
+        <div class="report-verdict-section">
+            <div class="verdict-container">
+                <div class="verdict-score-large">
+                    <svg>
+                        <circle class="ring-bg" cx="90" cy="90" r="78"></circle>
+                        <circle class="ring-fill ${isOk ? 'approved' : 'rejected'}" id="mainRingFill" cx="90" cy="90" r="78" stroke-dasharray="${2*Math.PI*78}" stroke-dashoffset="${2*Math.PI*78 - (global/100)*(2*Math.PI*78)}"></circle>
+                    </svg>
+                    <div class="number" id="mainScoreNumber">${global}%</div>
+                    <div class="label">Puntaje Global</div>
+                </div>
+                <div class="verdict-info">
+                    <h2 id="verdictH2" class="${isOk ? 'approved' : 'rejected'}">${isOk ? 'APROBADO' : 'NO APROBADO'}</h2>
+                    <p>El vehículo ha sido evaluado en los sistemas críticos. El puntaje mínimo requerido para aprobación es del 75%.</p>
+                    <div class="edit-result-link" onclick="enableGlobalScoreEdit(this)">Editar valor del peritaje</div>
+                </div>
+                <div class="verdict-stamp ${isOk ? 'approved' : 'rejected'}" id="verdictStamp">
+                    ${isOk ? 'APROBADO' : 'NO APROBADO'}
+                </div>
+            </div>
+        </div>
+
+        <!-- FIRMAS -->
+        <div class="signatures-grid">
+            <div class="signature-box">
+                <div class="sig-line"></div>
+                <div class="sig-title">Firma del Perito</div>
+                <div class="sig-sub">Registro: _______________</div>
+            </div>
+            <div style="text-align:center; color:var(--text-muted); font-size:12px; font-style:italic;">
+                Documento válido<br>por 7 días
+            </div>
+            <div class="signature-box">
+                <div class="sig-line"></div>
+                <div class="sig-title">Firma del Cliente</div>
+                <div class="sig-sub">CC/NIT: _______________</div>
+            </div>
+        </div>
+
+        <!-- CLÁUSULAS -->
+        <div class="legal-box">
+            <h4>Declaraciones, Autorizaciones y Condiciones - PERITAJES YA S.A.S.</h4>
+            <p><strong>Declaración de veracidad:</strong> Declaro bajo gravedad de juramento que toda la información y documentación suministrada a PERITAJES YA S.A.S. es veraz, completa y corresponde a la realidad. Así mismo, manifiesto que el vehículo presentado para la inspección es de procedencia lícita.</p>
+            <p><strong>Autorización:</strong> Autorizo expresa e irrevocablemente a PERITAJES YA para consultar mi información personal y la del vehículo en el Registro Único Nacional de Tránsito (RUNT).</p>
+            <p><strong>Prestación del servicio:</strong> PERITAJES YA presta al cliente el servicio de peritaje automotriz, el cual puede incluir inspección técnica, validación de asegurabilidad y avalúo comercial referencial.</p>
+            <p><strong>Exoneración:</strong> PERITAJES YA no se hace responsable por daños que se presenten durante la inspección cuando estos se deban a condiciones preexistentes del vehículo, desgaste natural o falta de mantenimiento.</p>
+            <h4>Sistemas Evaluados</h4>
+            <p><strong>Suspensión:</strong> Inspección visual de componentes visibles. No comprende evaluación funcional interna, amortiguadores presurizados ni sensores electrónicos. <strong>Frenos:</strong> Verificación visual y prueba básica de pedal. No determina vida útil de pastillas ni analiza líquido de frenos. <strong>Dirección:</strong> Inspección visual de fugas. No realiza mediciones de alineación (camber, caster). <strong>Llantas:</strong> Inspección del labrado. No detecta deformaciones internas. <strong>Sistema Eléctrico:</strong> Verificación funcional básica. No valida módulos electrónicos ni alarmas. <strong>Transmisión:</strong> Inspección visual de fugas. No valida funcionamiento interno de caja. <strong>Chasis:</strong> Revisión visual de puntas y largueros. No realiza medición de cotas estructurales. <strong>Pintura:</strong> Validación visual. No determina si es de fábrica. <strong>Motor:</strong> Revisión visual de fugas y niveles. No realiza diagnóstico interno ni análisis de emisiones. <strong>Carrocería:</strong> Inspección visual de tapicería y lámina. No valida estanqueidad. <strong>Valores Comerciales:</strong> Los valores entregados son referenciales y no constituyen un valor definitivo de compra o venta.</p>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="action-buttons">
+            <button onclick="backToForm()" class="btn-action back"><i class="fas fa-arrow-left"></i> Corregir Datos</button>
+            <button onclick="window.print()" class="btn-action print"><i class="fas fa-print"></i> Imprimir</button>
+            <button onclick="saveAsPDF(event)" class="btn-action pdf"><i class="fas fa-file-pdf"></i> Guardar PDF</button>
+            <button onclick="newEvaluation()" class="btn-action back"><i class="fas fa-plus"></i> Nueva Evaluación</button>
+        </div>
+    `;
+
+    document.getElementById('finalReport').innerHTML = html;
+    
+    setTimeout(() => {
+        document.getElementById('barM').style.width = `${(market/maxVal)*100}%`;
+        document.getElementById('barF').style.width = `${(fase/maxVal)*100}%`;
+        document.getElementById('barE').style.width = `${(expert/maxVal)*100}%`;
+    }, 300);
+
+    loadReportImages();
+    window.scrollTo(0, 0);
+}
+
+function loadReportImages() {
+    const ids = ['Front', 'Side', 'Rear', 'Engine'];
+    ids.forEach(id => {
+        const input = document.getElementById(`photo${id}`);
+        const img = document.getElementById(`reportPhoto${id}`);
+        if (input && input.files && input.files[0] && img) {
+            const reader = new FileReader();
+            reader.onload = e => { img.src = e.target.result; };
+            reader.readAsDataURL(input.files[0]);
+        }
+    });
+}
+
+// Lógica de edición mejorada (AHORA ACTUALIZA EL ANILLO SVG)
+function enableGlobalScoreEdit(element) {
+    const verdictSection = element.closest('.report-verdict-section');
+    const scoreNumber = verdictSection.querySelector('#mainScoreNumber');
+    const currentScore = parseInt(scoreNumber.textContent);
+    
+    const input = document.createElement('input');
+    input.type = 'number'; input.min = 0; input.max = 100; input.value = currentScore;
+    input.style.cssText = `font-size:52px; font-weight:900; width:130px; text-align:center; background:#222; color:#fff; border:2px solid var(--primary); border-radius:8px; z-index:2; position:relative;`;
+    
+    scoreNumber.textContent = '';
+    scoreNumber.appendChild(input);
+    input.focus(); input.select();
+    
+    function saveScore() {
+        let newScore = parseInt(input.value);
+        if (isNaN(newScore) || newScore < 0) newScore = 0;
+        if (newScore > 100) newScore = 100;
+        
+        const isOk = newScore >= 75;
+        scoreNumber.innerHTML = `${newScore}%`;
+        
+        // Actualizar textos y colores
+        const h2 = verdictSection.querySelector('#verdictH2');
+        h2.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
+        h2.className = isOk ? 'approved' : 'rejected';
+        
+        const stamp = verdictSection.querySelector('#verdictStamp');
+        stamp.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
+        stamp.className = `verdict-stamp ${isOk ? 'approved' : 'rejected'}`;
+        
+        // ACTUALIZAR EL ANILLO SVG
+        const ringFill = verdictSection.querySelector('#mainRingFill');
+        ringFill.className = `ring-fill ${isOk ? 'approved' : 'rejected'}`;
+        const circumference = 2 * Math.PI * 78;
+        ringFill.style.strokeDashoffset = circumference - (newScore / 100) * circumference;
+        
+        // Actualizar la alerta superior
+        const alertIcon = document.querySelector('.alert-box:nth-child(2) .icon');
+        const alertText = document.querySelector('.alert-box:nth-child(2) .text strong');
+        if (alertIcon && alertText) {
+            alertIcon.className = `fas ${isOk ? 'fa-check-circle' : 'fa-exclamation-triangle'} icon`;
+            alertIcon.style.color = isOk ? 'var(--good)' : 'var(--bad)';
+            alertText.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
+            document.querySelector('.alert-box:nth-child(2) .alert-content').style.borderLeftColor = isOk ? 'var(--good)' : 'var(--bad)';
+        }
+    }
+    
+    input.addEventListener('blur', saveScore);
+    input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); this.blur(); }
+    });
+}
+
+function saveAsPDF(event) {
+    const element = document.getElementById('finalReport');
+    const btn = event.currentTarget;
+    const originalHTML = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
+    btn.disabled = true;
+
+    html2pdf().set({
+        margin: 10,
+        filename: `Peritaje_${document.getElementById('vehiclePlate').value || 'reporte'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    }).from(element).save().then(() => {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+    });
+}
+
+function newEvaluation() {
+    if (confirm('¿Iniciar nueva evaluación? Se perderán los datos.')) {
+        document.getElementById('evaluationForm').reset();
+        document.getElementById('evaluationForm').style.display = 'block';
+        document.getElementById('finalReport').style.display = 'none';
+        document.getElementById('finalReport').innerHTML = '';
+        currentSection = 1;
+        document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('section-1').classList.add('active');
+        document.getElementById('progressBar').style.width = '7.7%';
+        window.scrollTo(0, 0);
+    }
+}
