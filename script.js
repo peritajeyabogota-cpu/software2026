@@ -284,7 +284,7 @@ function generateReport() {
                 <div class="verdict-info">
                     <h2 id="verdictH2" class="${isOk ? 'approved' : 'rejected'}">${isOk ? 'APROBADO' : 'NO APROBADO'}</h2>
                     <p>El vehículo ha sido evaluado en los sistemas críticos. El puntaje mínimo requerido para aprobación es del 75%.</p>
-                    <div class="edit-result-link" onclick="enableGlobalScoreEdit(this)">Editar valor del peritaje</div>
+                    <div class="edit-result-link" onclick="enableGlobalScoreEdit(this)">Puntaje</div>
                 </div>
                 <div class="verdict-stamp ${isOk ? 'approved' : 'rejected'}" id="verdictStamp">
                     ${isOk ? 'APROBADO' : 'NO APROBADO'}
