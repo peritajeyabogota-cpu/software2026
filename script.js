@@ -158,7 +158,7 @@ function generateReport() {
         <!-- HEADER NEGRO CON LOGO -->
         <div class="report-header">
             <div class="header-brand">
-                <img src="Logoperitajeya.png" alt="Logo Peritajes Ya" onerror="this.style.display='none'">
+                <img src="Logoperitajeya.png" alt="Logo Peritaje Ya" onerror="this.style.display='none'">
             </div>
             <div class="header-meta">
                 <strong>Informe Técnico #${Math.floor(Math.random() * 10000)}</strong>
@@ -241,7 +241,7 @@ function generateReport() {
                     <div class="market-bar"><div class="market-bar-fill" id="barF"></div></div>
                 </div>
                 <div class="market-card">
-                    <div class="title">Peritajes Ya</div>
+                    <div class="title">Peritaje Ya</div>
                     <div class="value">${formatCurrency(expert)}</div>
                     <div class="market-bar"><div class="market-bar-fill" id="barE"></div></div>
                 </div>
@@ -312,29 +312,29 @@ function generateReport() {
         <!-- CLÁUSULAS -->
         <div class="legal-box">
             <h4 style="text-align:center; text-transform:uppercase; color:var(--f1-red); font-size:11px; margin-bottom:8px;">DECLARACIONES, AUTORIZACIONES Y CONDICIONES DEL SERVICIO</h4>
-            <p style="text-align:center; font-weight:bold; font-size:10px; margin-bottom:10px;">PERITAJES YA S.A.S.</p>
+            <p style="text-align:center; font-weight:bold; font-size:10px; margin-bottom:10px;">PERITAJE YA</p>
 
-            <p><strong>Declaración de veracidad y procedencia del vehículo:</strong> Declaro bajo gravedad de juramento que toda la información y documentación suministrada a PERITAJES YA S.A.S. es veraz, completa y corresponde a la realidad. Así mismo, manifiesto que el vehículo presentado para la inspección es de procedencia lícita. En consecuencia, asumo de manera exclusiva cualquier responsabilidad de tipo penal, civil, administrativa o fiscal que se derive de esta orden de trabajo, eximiendo a PERITAJES YA de cualquier responsabilidad por información falsa, incompleta u omitida.</p>
+            <p><strong>Declaración de veracidad y procedencia del vehículo:</strong> Declaro bajo gravedad de juramento que toda la información y documentación suministrada a PERITAJE YA es veraz, completa y corresponde a la realidad. Así mismo, manifiesto que el vehículo presentado para la inspección es de procedencia lícita. En consecuencia, asumo de manera exclusiva cualquier responsabilidad de tipo penal, civil, administrativa o fiscal que se derive de esta orden de trabajo, eximiendo a PERITAJE YA de cualquier responsabilidad por información falsa, incompleta u omitida.</p>
 
-            <p><strong>Autorización para consulta de información:</strong> Autorizo expresa e irrevocablemente a PERITAJES YA para consultar mi información personal y la del vehículo en el Registro Único Nacional de Tránsito (RUNT), así como en otras entidades públicas o privadas afiliadas o relacionadas, con el fin de solicitar, consultar y validar la información del vehículo identificado con la placa consignada en el informe de inspección.</p>
+            <p><strong>Autorización para consulta de información:</strong> Autorizo expresa e irrevocablemente a PERITAJE YA para consultar mi información personal y la del vehículo en el Registro Único Nacional de Tránsito (RUNT), así como en otras entidades públicas o privadas afiliadas o relacionadas, con el fin de solicitar, consultar y validar la información del vehículo identificado con la placa consignada en el informe de inspección.</p>
 
-            <p><strong>Prestación del servicio:</strong> PERITAJES YA presta al cliente el servicio de peritaje automotriz, el cual puede incluir inspección técnica, validación de asegurabilidad y avalúo comercial referencial, de acuerdo con el alcance contratado y las condiciones establecidas en el presente informe.</p>
+            <p><strong>Prestación del servicio:</strong> PERITAJE YA presta al cliente el servicio de peritaje automotriz, el cual puede incluir inspección técnica, validación de asegurabilidad y avalúo comercial referencial, de acuerdo con el alcance contratado y las condiciones establecidas en el presente informe.</p>
 
             <p><strong>Inspección de asegurabilidad:</strong> La empresa se compromete a realizar la inspección de asegurabilidad del vehículo conforme a los criterios técnicos, protocolos internos y convenios vigentes con las compañías aseguradoras, cuando aplique, aclarando que el dictamen emitido corresponde exclusivamente al estado observable del vehículo al momento de la inspección.</p>
 
-            <p><strong>Avalúo comercial:</strong> PERITAJES YA se compromete a realizar el avalúo comercial del vehículo conforme a metodologías, referencias del mercado y procedimientos internos establecidos. El resultado del avalúo no compromete a la empresa con la comercialización del automotor, ni constituye una obligación de compra, venta o intermediación.</p>
+            <p><strong>Avalúo comercial:</strong> PERITAJE YA se compromete a realizar el avalúo comercial del vehículo conforme a metodologías, referencias del mercado y procedimientos internos establecidos. El resultado del avalúo no compromete a la empresa con la comercialización del automotor, ni constituye una obligación de compra, venta o intermediación.</p>
 
-            <p><strong>Notificaciones y reportes:</strong> PERITAJES YA bajo ninguna circunstancia realizará notificaciones, reportes, alertas o registros ante autoridades, aseguradoras o terceros respecto al vehículo durante la ejecución del peritaje, salvo que exista una obligación legal expresa que así lo exija.</p>
+            <p><strong>Notificaciones y reportes:</strong> PERITAJE YA bajo ninguna circunstancia realizará notificaciones, reportes, alertas o registros ante autoridades, aseguradoras o terceros respecto al vehículo durante la ejecución del peritaje, salvo que exista una obligación legal expresa que así lo exija.</p>
 
             <p><strong>Derecho de suspensión o retiro del vehículo:</strong> La empresa se reserva el derecho de suspender la inspección o retirar el vehículo del proceso cuando este represente un riesgo para la seguridad del personal, presente fallas mecánicas graves, condiciones estructurales peligrosas o cualquier situación que pueda comprometer la integridad del vehículo o de los inspectores.</p>
 
-            <p><strong>No realización de reparaciones:</strong> PERITAJES YA no realiza ningún tipo de reparación, ajuste, mantenimiento ni modificación al vehículo inspeccionado. Todas las pruebas y verificaciones realizadas son únicamente de carácter diagnóstico y observacional.</p>
+            <p><strong>No realización de reparaciones:</strong> PERITAJE YA no realiza ningún tipo de reparación, ajuste, mantenimiento ni modificación al vehículo inspeccionado. Todas las pruebas y verificaciones realizadas son únicamente de carácter diagnóstico y observacional.</p>
 
-            <p><strong>Resultados del informe:</strong> La empresa no emite conceptos, resultados ni conclusiones distintas a las derivadas directamente de la inspección realizada. PERITAJES YA S.A.S. no recomienda talleres, empresas ni terceros para la reparación o intervención del vehículo.</p>
+            <p><strong>Resultados del informe:</strong> La empresa no emite conceptos, resultados ni conclusiones distintas a las derivadas directamente de la inspección realizada. PERITAJE YA no recomienda talleres, empresas ni terceros para la reparación o intervención del vehículo.</p>
 
-            <p><strong>Interpretación del informe:</strong> Los arreglos, reparaciones o decisiones que se deriven del informe de inspección no comprometen a PERITAJES YA, teniendo en cuenta que el informe puede estar sujeto a diversas interpretaciones técnicas por parte de terceros.</p>
+            <p><strong>Interpretación del informe:</strong> Los arreglos, reparaciones o decisiones que se deriven del informe de inspección no comprometen a PERITAJE YA, teniendo en cuenta que el informe puede estar sujeto a diversas interpretaciones técnicas por parte de terceros.</p>
 
-            <p><strong>Exoneración por daños durante la inspección:</strong> PERITAJES YA no se hace responsable por daños que se presenten durante la inspección cuando estos se deban a condiciones preexistentes del vehículo, desgaste natural o falta de mantenimiento, incluyendo, pero sin limitarse a: bomba de gasolina eléctrica (por bajo nivel de combustible), correa de repartición (por incumplimiento de mantenimientos recomendados por el fabricante), bobinas electrónicas, guayas de acelerador, embrague, frenos, capó, elementos eléctricos, bombillos de farolas, luces de freno, luces exploradoras, motor, caja o transmisión, así como cualquier otro componente que falle por uso previo o deterioro anterior al ingreso del vehículo al peritaje.</p>
+            <p><strong>Exoneración por daños durante la inspección:</strong> PERITAJE YA no se hace responsable por daños que se presenten durante la inspección cuando estos se deban a condiciones preexistentes del vehículo, desgaste natural o falta de mantenimiento, incluyendo, pero sin limitarse a: bomba de gasolina eléctrica (por bajo nivel de combustible), correa de repartición (por incumplimiento de mantenimientos recomendados por el fabricante), bobinas electrónicas, guayas de acelerador, embrague, frenos, capó, elementos eléctricos, bombillos de farolas, luces de freno, luces exploradoras, motor, caja o transmisión, así como cualquier otro componente que falle por uso previo o deterioro anterior al ingreso del vehículo al peritaje.</p>
 
             <h4 style="margin-top:10px;">SISTEMAS TÉCNICOS EVALUADOS</h4>
 
@@ -346,7 +346,7 @@ function generateReport() {
 
             <p><strong>LLANTAS:</strong> <em>Alcance:</em> Inspección del estado del labrado y banda radial, verificando profundidades mínimas exigidas por la normativa técnica vigente. <em>No comprende:</em> revisión de componentes internos ni detección de deformaciones internas o externas no visibles a simple vista.</p>
 
-            <p><strong>RINES:</strong> PERITAJES YA no valida si los rines presentan procesos previos de rectificación, reconstrucción, deformación estructural, fisuras o desbalanceo.</p>
+            <p><strong>RINES:</strong> PERITAJE YA no valida si los rines presentan procesos previos de rectificación, reconstrucción, deformación estructural, fisuras o desbalanceo.</p>
 
             <p><strong>SISTEMA ELÉCTRICO:</strong> <em>Alcance:</em> Verificación del funcionamiento observable de sistemas eléctricos y electrónicos: techo corredizo, retrovisores eléctricos, limpiabrisas delantero y trasero, nivel de líquido limpiaparabrisas, luces (altas, bajas, direccionales, estacionarias, freno, reversa, placa, antiniebla, interior y exploradoras), aire acondicionado, calefacción, desempañador, tablero de instrumentos (radio, velocímetro, tacómetro, reloj, pito y testigos) y bloqueo central. <em>No comprende:</em> determinación de vida útil de componentes eléctricos ni potencia real de iluminación; inspección de conexiones eléctricas internas; validación de alarmas originales o genéricas, funciones automáticas de elevalunas, retracción de espejos ni sensores o módulos electrónicos de seguridad o confort.</p>
 
@@ -362,11 +362,11 @@ function generateReport() {
 
             <p><strong>CARROCERÍA:</strong> <em>Alcance:</em> Inspección visual de tapicería, componentes de confort, amortiguadores de baúl y capó, lámina, pintura y ajustes de piezas externas. <em>No comprende:</em> validación de estanqueidad, ruidos ni estructuras internas no visibles.</p>
 
-            <p><strong>VALORES COMERCIALES - PERITAJES YA:</strong> Los valores entregados son referenciales, basados en fuentes del mercado colombiano y no constituyen un valor definitivo de compra, venta o aseguramiento.</p>
+            <p><strong>VALORES COMERCIALES - PERITAJE YA:</strong> Los valores entregados son referenciales, basados en fuentes del mercado colombiano y no constituyen un valor definitivo de compra, venta o aseguramiento.</p>
 
             <p><strong>TESTIGOS DE ALERTA (TABLERO):</strong> Se verifica el encendido y apagado correcto de los testigos al iniciar el vehículo. <em>No comprende:</em> diagnóstico de fallas electrónicas ni lectura de códigos mediante escáner.</p>
 
-            <p style="margin-top:10px; font-size:9px; font-style:italic; text-align:center;">Este informe es confidencial y propiedad de PERITAJES YA. Su distribución está sujeta a autorización. Este documento tiene vigencia hasta cumplir 7 días después de la inspección visual realizada. La evaluación se basa en una inspección visual y pruebas funcionales al momento de la revisión. PERITAJES YA no se hace responsable por fallas mecánicas que se presenten posterior a la inspección.</p>
+            <p style="margin-top:10px; font-size:9px; font-style:italic; text-align:center;">Este informe es confidencial y propiedad de PERITAJE YA. Su distribución está sujeta a autorización. Este documento tiene vigencia hasta cumplir 7 días después de la inspección visual realizada. La evaluación se basa en una inspección visual y pruebas funcionales al momento de la revisión. PERITAJE YA no se hace responsable por fallas mecánicas que se presenten posterior a la inspección.</p>
         </div>
 
         <!-- BOTONES -->
