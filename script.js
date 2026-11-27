@@ -112,6 +112,9 @@ function generateReport() {
     const global = calculateGlobalScore(scores);
     const isOk = global >= 75;
     
+    // Forzamos el color en línea para evitar conflictos con el CSS
+    const ringColor = isOk ? '#2ecc71' : '#e74c3c'; 
+    
     const market = parseFloat(document.getElementById('marketValue').value.replace(/[^0-9.]/g, '')) || 0;
     const fase = parseFloat(document.getElementById('fasecoldaValue').value.replace(/[^0-9.]/g, '')) || 0;
     const expert = parseFloat(document.getElementById('expertValue').value.replace(/[^0-9.]/g, '')) || 0;
@@ -276,7 +279,7 @@ function generateReport() {
                 <div class="verdict-score-large">
                     <svg>
                         <circle class="ring-bg" cx="90" cy="90" r="78"></circle>
-                        <circle class="ring-fill ${isOk ? 'approved' : 'rejected'}" id="mainRingFill" cx="90" cy="90" r="78" stroke-dasharray="${2*Math.PI*78}" stroke-dashoffset="${2*Math.PI*78 - (global/100)*(2*Math.PI*78)}"></circle>
+                        <circle class="ring-fill ${isOk ? 'approved' : 'rejected'}" id="mainRingFill" cx="90" cy="90" r="78" stroke-dasharray="${2*Math.PI*78}" stroke-dashoffset="${2*Math.PI*78 - (global/100)*(2*Math.PI*78)}" style="stroke: ${ringColor};"></circle>
                     </svg>
                     <div class="number" id="mainScoreNumber">${global}%</div>
                     <div class="label">Puntaje Global</div>
@@ -403,7 +406,7 @@ function loadReportImages() {
     });
 }
 
-// Lógica de edición mejorada (AHORA ACTUALIZA EL ANILLO SVG)
+// Lógica de edición mejorada (AHORA FUERZA EL COLOR DEL ANILLO SVG)
 function enableGlobalScoreEdit(element) {
     const verdictSection = element.closest('.report-verdict-section');
     const scoreNumber = verdictSection.querySelector('#mainScoreNumber');
@@ -434,9 +437,10 @@ function enableGlobalScoreEdit(element) {
         stamp.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
         stamp.className = `verdict-stamp ${isOk ? 'approved' : 'rejected'}`;
         
-        // ACTUALIZAR EL ANILLO SVG
+        // ACTUALIZAR EL ANILLO SVG CON COLOR FORZADO EN LÍNEA
         const ringFill = verdictSection.querySelector('#mainRingFill');
         ringFill.className = `ring-fill ${isOk ? 'approved' : 'rejected'}`;
+        ringFill.style.stroke = isOk ? '#2ecc71' : '#e74c3c'; // VERDE O ROJO FORZADO
         const circumference = 2 * Math.PI * 78;
         ringFill.style.strokeDashoffset = circumference - (newScore / 100) * circumference;
         
