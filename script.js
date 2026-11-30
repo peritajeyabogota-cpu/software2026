@@ -10,7 +10,7 @@ const sectionQuestions = {
     2: [ { id: "soat", text: "SOAT" }, { id: "propertyCard", text: "Tarjeta Propiedad" }, { id: "accidentsReported", text: "Siniestros" }, { id: "techReview", text: "Tecnomecánica" }, { id: "hasInsurance", text: "Aseguradora" } ],
     4: [ { id: "engineOilLeak", text: "Fuga Aceite Motor" }, { id: "transmissionOilLeak", text: "Fuga Aceite Caja" }, { id: "coolantLeak", text: "Fuga Refrigerante" }, { id: "brakeFluidLeak", text: "Fuga Líq. Freno" }, { id: "powerSteeringLeak", text: "Fuga Dir. Hidráulica" }, { id: "differentialLeak", text: "Fuga Diferencial" } ],
     5: [ { id: "frontWindshield", text: "Panorámico Del." }, { id: "rearWindshield", text: "Panorámico Tras." }, { id: "windows", text: "Vidrios" }, { id: "wipers", text: "Plumillas" }, { id: "rightHeadlight", text: "Farola Der." }, { id: "leftHeadlight", text: "Farola Izq." }, { id: "rightBrakeLight", text: "Stop Der." }, { id: "leftBrakeLight", text: "Stop Izq." }, { id: "horn", text: "Bocina" }, { id: "battery", text: "Batería" }, { id: "fuses", text: "Fusibles" }, { id: "alternator", text: "Alternador" } ],
-    6: [ { id: "leftFender", text: "Guardafango Izq. Tras." }, { id: "rightFender", text: "Guardafango Der. Tras." }, { id: "rightSide", text: "Guardafango Izq. Del." }, { id: "leftSide", text: "Guardafango Der. Del." }, { id: "leftRearDoor", text: "Puerta Tras. Der." }, { id: "rightRearDoor", text: "Puerta Tras. Izq." }, { id: "rightFrontDoor", text: "Puerta Del. Der." }, { id: "leftFrontDoor", text: "Puerta Del. Izq." }, { id: "rightRunningBoard", text: "Puerta Baúl" }, { id: "hood", text: "Capó" }, { id: "leftRunningBoard", text: "Estribo Izq. Del." }, { id: "rightRearRunningBoard", text: "Estribo Der. Tras." }, { id: "frontBumper", text: "Defensa Del." }, { id: "rearBumper", text: "Defensa Tras." }, { id: "roof", text: "Techo" } ],
+    6: [ { id: "leftFender", text: "Guardafango Izq. Tras." }, { id: "rightFender", text: "Guardafango Der. Tras." }, { id: "rightSide", text: "Guardafango Der. Del." }, { id: "leftSide", text: "Guardafango Izq. Del." }, { id: "leftRearDoor", text: "Puerta Tras. Der." }, { id: "rightRearDoor", text: "Puerta Tras. Izq." }, { id: "rightFrontDoor", text: "Puerta Del. Der." }, { id: "leftFrontDoor", text: "Puerta Del. Izq." }, { id: "rightRunningBoard", text: "Puerta Baúl" }, { id: "hood", text: "Capó" }, { id: "leftRunningBoard", text: "Estribo Izq. Del." }, { id: "rightRearRunningBoard", text: "Estribo Der. Tras." }, { id: "frontBumper", text: "Defensa Del." }, { id: "rearBumper", text: "Defensa Tras." }, { id: "roof", text: "Techo" } ],
     7: [ { id: "cylinderCompression", text: "Compresión" }, { id: "obdScan", text: "Escaneo OBD-II" } ],
     8: [ { id: "frontTires", text: "Llantas Del." }, { id: "rearTires", text: "Llantas Tras." }, { id: "spareTire", text: "Repuesto" }, { id: "tireWear", text: "Desgaste" }, { id: "rimsCondition", text: "Rines" } ],
     9: [ { id: "brakePads", text: "Pastillas" }, { id: "brakeDiscs", text: "Discos" }, { id: "frontShocks", text: "Amort. Del." }, { id: "rearShocks", text: "Amort. Tras." }, { id: "axleTips", text: "Puntas Ejes" }, { id: "axles", text: "Axiales" }, { id: "terminals", text: "Terminales" }, { id: "ballJoints", text: "Rótulas" }, { id: "bushings", text: "Bujes" }, { id: "controlArms", text: "Tijeras" }, { id: "steeringBox", text: "Caja Dir." }, { id: "bearings", text: "Rodamientos" }, { id: "chassis", text: "Chasís" } ],
@@ -25,12 +25,19 @@ const sectionIcons = {
     11: "fa-star", 12: "fa-road"
 };
 
+let evidenceCounter = 0;
+
 function getCurrentDateTime() {
     return new Date().toLocaleString('es-CO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 function sanitizeText(text) {
     if (!text) return '';
     const div = document.createElement('div'); div.textContent = text; return div.innerHTML;
+}
+function cleanNumber(str) {
+    if (!str) return 0;
+    const onlyDigits = String(str).replace(/[^\d]/g, '');
+    return parseFloat(onlyDigits) || 0;
 }
 function formatCurrency(value) {
     if (!value || isNaN(value)) return '$0';
@@ -42,6 +49,7 @@ function nextSection(sectionNumber) {
     document.getElementById(`section-${sectionNumber}`).classList.add('active');
     currentSection = sectionNumber;
     document.getElementById('progressBar').style.width = `${(sectionNumber / totalSections) * 100}%`;
+    window.scrollTo(0, 0);
 }
 function backToForm() {
     if (confirm('¿Volver al formulario? Perderá el informe.')) {
@@ -52,9 +60,8 @@ function backToForm() {
     }
 }
 
-// Validación modificada: Desbloqueada para pruebas
+// 🔓 Candado abierto: sin restricción de relleno
 function validateSection(section) {
-    // Si quieres volver a bloquear, simplemente cambia esta función por la original.
     if (section < totalSections) {
         nextSection(section + 1);
     } else {
@@ -73,6 +80,7 @@ function calculateScores() {
             if (v === 'Bueno' || v === 'Sí') { total += 100; ans++; }
             else if (v === 'Regular') { total += 60; ans++; }
             else if (v === 'Malo' || v === 'No') { total += 0; ans++; }
+            // 'N/A' se excluye
         });
         scores[sectionId] = ans > 0 ? Math.round(total / ans) : 0;
     }
@@ -80,7 +88,8 @@ function calculateScores() {
 }
 function calculateGlobalScore(scores) {
     let tw = 0, twt = 0, penalty = 0;
-    const isChassisBad = document.getElementById('chassis').value === 'Malo';
+    const chassisEl = document.getElementById('chassis');
+    const isChassisBad = chassisEl && chassisEl.value === 'Malo';
     for (const s in scores) {
         if (sectionWeights[s]) {
             let sc = scores[s];
@@ -90,6 +99,102 @@ function calculateGlobalScore(scores) {
     }
     if (isChassisBad) return 65;
     return Math.max(0, Math.round(tw / twt) - penalty);
+}
+
+// ============================================
+// 📸 EVIDENCIA ADICIONAL (imágenes con descripción)
+// ============================================
+function addEvidenceRow(fileDataUrl = '', description = '') {
+    evidenceCounter++;
+    const rowId = `evidence-row-${evidenceCounter}`;
+    const list = document.getElementById('evidenceList');
+    if (!list) return;
+
+    const row = document.createElement('div');
+    row.className = 'evidence-row';
+    row.id = rowId;
+    row.innerHTML = `
+        <div class="evidence-preview-box">
+            <img src="${fileDataUrl || ''}" alt="Evidencia" class="evidence-preview"
+                 style="${fileDataUrl ? '' : 'display:none;'}"
+                 ${fileDataUrl ? `data-base64="${fileDataUrl}"` : ''}>
+            <label class="evidence-upload-label">
+                <i class="fas fa-camera"></i>
+                <span>${fileDataUrl ? 'Cambiar' : 'Subir foto'}</span>
+                <input type="file" accept="image/*" class="evidence-input" style="display:none;">
+            </label>
+        </div>
+        <div class="evidence-desc-box">
+            <input type="text" class="evidence-desc" placeholder="Descripción de la imagen (ej: Rayón en puerta derecha)" value="${description.replace(/"/g, '&quot;')}">
+        </div>
+        <button type="button" class="evidence-remove" title="Eliminar">
+            <i class="fas fa-trash"></i>
+        </button>
+    `;
+
+    const input = row.querySelector('.evidence-input');
+    const preview = row.querySelector('.evidence-preview');
+    const label = row.querySelector('.evidence-upload-label span');
+
+    input.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            preview.src = ev.target.result;
+            preview.style.display = 'block';
+            preview.dataset.base64 = ev.target.result;
+            label.textContent = 'Cambiar';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    row.querySelector('.evidence-remove').addEventListener('click', () => {
+        row.remove();
+    });
+
+    list.appendChild(row);
+}
+
+function renderAdditionalEvidence() {
+    const rows = collectEvidenceRows();
+    // Si no hay evidencias, no renderizamos la sección (así no deja huecos vacíos)
+    if (rows.length === 0) return '';
+
+    const cards = rows.map(r => `
+        <div class="evidence-card">
+            <div class="evidence-card-img">
+                <img src="${r.dataUrl}" alt="${sanitizeText(r.description || 'Evidencia')}">
+            </div>
+            <div class="evidence-card-desc">
+                <i class="fas fa-tag"></i> ${sanitizeText(r.description) || 'Sin descripción'}
+            </div>
+        </div>
+    `).join('');
+
+    return `
+    <div class="report-section">
+        <div class="section-header"><div class="icon-bg" style="background:#111;"><i class="fas fa-images"></i></div><h2>Evidencia Adicional</h2></div>
+        <div class="evidence-grid">${cards}</div>
+    </div>`;
+}
+
+function collectEvidenceRows() {
+    const list = document.getElementById('evidenceList');
+    if (!list) return [];
+    const rows = list.querySelectorAll('.evidence-row');
+    const out = [];
+    rows.forEach(row => {
+        const img = row.querySelector('.evidence-preview');
+        const desc = row.querySelector('.evidence-desc');
+        const dataUrl = img && img.dataset.base64 ? img.dataset.base64 : (img && img.src && img.src.startsWith('data:') ? img.src : '');
+        if (!dataUrl) return;
+        out.push({
+            dataUrl,
+            description: (desc.value || '').trim(),
+        });
+    });
+    return out;
 }
 
 function generateReport() {
@@ -111,13 +216,11 @@ function generateReport() {
     const scores = calculateScores();
     const global = calculateGlobalScore(scores);
     const isOk = global >= 75;
-    
-    // Forzamos el color en línea para evitar conflictos con el CSS
-    const ringColor = isOk ? '#2ecc71' : '#e74c3c'; 
-    
-    const market = parseFloat(document.getElementById('marketValue').value.replace(/[^0-9.]/g, '')) || 0;
-    const fase = parseFloat(document.getElementById('fasecoldaValue').value.replace(/[^0-9.]/g, '')) || 0;
-    const expert = parseFloat(document.getElementById('expertValue').value.replace(/[^0-9.]/g, '')) || 0;
+    const ringColor = isOk ? '#2ecc71' : '#e74c3c';
+
+    const market = cleanNumber(document.getElementById('marketValue').value);
+    const fase = cleanNumber(document.getElementById('fasecoldaValue').value);
+    const expert = cleanNumber(document.getElementById('expertValue').value);
     const maxVal = Math.max(market, fase, expert) || 1;
 
     const makeEvalCard = (secId, title) => {
@@ -158,7 +261,7 @@ function generateReport() {
     };
 
     const html = `
-        <!-- HEADER NEGRO CON LOGO -->
+        <!-- HEADER -->
         <div class="report-header">
             <div class="header-brand">
                 <img src="Logoperitajeya.png" alt="Logo Peritaje Ya" onerror="this.style.display='none'">
@@ -169,7 +272,7 @@ function generateReport() {
             </div>
         </div>
 
-        <!-- DASHBOARD RÁPIDO (Alertas en negro) -->
+        <!-- ALERTAS -->
         <div class="alert-grid">
             <div class="alert-box">
                 <h3>Identificación del Vehículo</h3>
@@ -184,17 +287,17 @@ function generateReport() {
             </div>
             <div class="alert-box">
                 <h3>Estado General</h3>
-                <div class="alert-content" style="border-left: 4px solid ${isOk ? 'var(--good)' : 'var(--bad)'}; padding-left: 15px;">
-                    <i class="fas ${isOk ? 'fa-check-circle' : 'fa-exclamation-triangle'} icon" style="color:${isOk ? 'var(--good)' : 'var(--bad)'};"></i>
+                <div class="alert-content" id="generalStatusBox" style="border-left: 4px solid ${isOk ? 'var(--good)' : 'var(--bad)'}; padding-left: 15px;">
+                    <i class="fas ${isOk ? 'fa-check-circle' : 'fa-exclamation-triangle'} icon" id="generalStatusIcon" style="color:${isOk ? 'var(--good)' : 'var(--bad)'};"></i>
                     <div class="text">
-                        <strong>${isOk ? 'APROBADO' : 'NO APROBADO'}</strong><br>
-                        ${isOk ? 'Cumple con los estándares mínimos.' : 'Requiere revisión detallada.'}
+                        <strong id="generalStatusText">${isOk ? 'APROBADO' : 'NO APROBADO'}</strong><br>
+                        <span id="generalStatusSub">${isOk ? 'Cumple con los estándares mínimos.' : 'Requiere revisión detallada.'}</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- DATOS TÉCNICOS Y DOCUMENTACIÓN + FOTOS -->
+        <!-- FICHA TÉCNICA -->
         <div class="report-section">
             <div class="section-header"><div class="icon-bg"><i class="fas fa-info-circle"></i></div><h2>Ficha Técnica</h2></div>
             <div class="data-table-container" style="margin-bottom:30px;">
@@ -212,7 +315,6 @@ function generateReport() {
                 </table>
             </div>
 
-            <!-- FOTOS Y DOCUMENTACIÓN LADO A LADO -->
             <div class="top-grid-layout">
                 <div>
                     <div class="section-header" style="margin-bottom:15px; margin-top:10px;"><div class="icon-bg" style="background:var(--primary);"><i class="fas fa-camera"></i></div><h2 style="font-size:16px;">Registro Fotográfico</h2></div>
@@ -252,7 +354,7 @@ function generateReport() {
         </div>
 
         <!-- EVALUACIÓN DETALLADA -->
-        <div class="report-section">
+        <div class="report-section page-break">
             <div class="section-header"><div class="icon-bg"><i class="fas fa-clipboard-list"></i></div><h2>Sistemas Evaluados</h2></div>
             <div class="evaluation-grid">
                 ${makeEvalCard(4, 'Fugas de Fluidos')}
@@ -273,7 +375,10 @@ function generateReport() {
             <p style="font-size:15px; line-height:1.6; color:#ddd;">${v.obs}</p>
         </div>
 
-        <!-- NUEVO RESULTADO GLOBAL -->
+        <!-- EVIDENCIA ADICIONAL (Fluye en la misma hoja si hay espacio) -->
+        ${renderAdditionalEvidence()}
+
+        <!-- RESULTADO GLOBAL -->
         <div class="report-verdict-section">
             <div class="verdict-container">
                 <div class="verdict-score-large">
@@ -372,22 +477,26 @@ function generateReport() {
             <p style="margin-top:10px; font-size:9px; font-style:italic; text-align:center;">Este informe es confidencial y propiedad de PERITAJE YA. Su distribución está sujeta a autorización. Este documento tiene vigencia hasta cumplir 7 días después de la inspección visual realizada. La evaluación se basa en una inspección visual y pruebas funcionales al momento de la revisión. PERITAJE YA no se hace responsable por fallas mecánicas que se presenten posterior a la inspección.</p>
         </div>
 
-        <!-- BOTONES -->
+        <!-- BOTONES (ocultos al imprimir) -->
         <div class="action-buttons">
             <button onclick="backToForm()" class="btn-action back"><i class="fas fa-arrow-left"></i> Corregir Datos</button>
             <button onclick="window.print()" class="btn-action print"><i class="fas fa-print"></i> Imprimir</button>
             <button onclick="saveAsPDF(event)" class="btn-action pdf"><i class="fas fa-file-pdf"></i> Guardar PDF</button>
+            <button onclick="saveToDatabase(event)" class="btn-action save-db"><i class="fas fa-database"></i> Guardar en Base de Datos</button>
             <button onclick="newEvaluation()" class="btn-action back"><i class="fas fa-plus"></i> Nueva Evaluación</button>
         </div>
     `;
 
     document.getElementById('finalReport').innerHTML = html;
-    
-    setTimeout(() => {
-        document.getElementById('barM').style.width = `${(market/maxVal)*100}%`;
-        document.getElementById('barF').style.width = `${(fase/maxVal)*100}%`;
-        document.getElementById('barE').style.width = `${(expert/maxVal)*100}%`;
-    }, 300);
+
+    requestAnimationFrame(() => {
+        const barM = document.getElementById('barM');
+        const barF = document.getElementById('barF');
+        const barE = document.getElementById('barE');
+        if (barM) barM.style.width = `${(market/maxVal)*100}%`;
+        if (barF) barF.style.width = `${(fase/maxVal)*100}%`;
+        if (barE) barE.style.width = `${(expert/maxVal)*100}%`;
+    });
 
     loadReportImages();
     window.scrollTo(0, 0);
@@ -406,7 +515,42 @@ function loadReportImages() {
     });
 }
 
-// Lógica de edición mejorada (AHORA FUERZA EL COLOR DEL ANILLO SVG)
+document.addEventListener('DOMContentLoaded', () => {
+    // Preview de fotos principales
+    ['Front', 'Side', 'Rear', 'Engine'].forEach(id => {
+        const input = document.getElementById(`photo${id}`);
+        const preview = document.getElementById(`preview${id}`);
+        if (input && preview) {
+            input.addEventListener('change', e => {
+                const file = e.target.files[0];
+                if (file) {
+                    preview.src = URL.createObjectURL(file);
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                }
+            });
+        }
+    });
+
+    // Formateo automático de moneda
+    ['marketValue', 'fasecoldaValue', 'expertValue', 'accessoriesValue', 'claimValue'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('blur', () => {
+                const n = cleanNumber(el.value);
+                if (n > 0) el.value = formatCurrency(n).replace(/\s/g, '');
+            });
+        }
+    });
+
+    // Botón agregar evidencia adicional
+    const addEvidenceBtn = document.getElementById('addEvidenceBtn');
+    if (addEvidenceBtn) {
+        addEvidenceBtn.addEventListener('click', () => addEvidenceRow());
+    }
+});
+
 function enableGlobalScoreEdit(element) {
     const verdictSection = element.closest('.report-verdict-section');
     const scoreNumber = verdictSection.querySelector('#mainScoreNumber');
@@ -428,7 +572,6 @@ function enableGlobalScoreEdit(element) {
         const isOk = newScore >= 75;
         scoreNumber.innerHTML = `${newScore}%`;
         
-        // Actualizar textos y colores
         const h2 = verdictSection.querySelector('#verdictH2');
         h2.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
         h2.className = isOk ? 'approved' : 'rejected';
@@ -437,21 +580,22 @@ function enableGlobalScoreEdit(element) {
         stamp.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
         stamp.className = `verdict-stamp ${isOk ? 'approved' : 'rejected'}`;
         
-        // ACTUALIZAR EL ANILLO SVG CON COLOR FORZADO EN LÍNEA
         const ringFill = verdictSection.querySelector('#mainRingFill');
         ringFill.className = `ring-fill ${isOk ? 'approved' : 'rejected'}`;
-        ringFill.style.stroke = isOk ? '#2ecc71' : '#e74c3c'; // VERDE O ROJO FORZADO
+        ringFill.style.stroke = isOk ? '#2ecc71' : '#e74c3c';
         const circumference = 2 * Math.PI * 78;
         ringFill.style.strokeDashoffset = circumference - (newScore / 100) * circumference;
         
-        // Actualizar la alerta superior
-        const alertIcon = document.querySelector('.alert-box:nth-child(2) .icon');
-        const alertText = document.querySelector('.alert-box:nth-child(2) .text strong');
+        const alertIcon = document.getElementById('generalStatusIcon');
+        const alertText = document.getElementById('generalStatusText');
+        const alertSub = document.getElementById('generalStatusSub');
+        const alertBox = document.getElementById('generalStatusBox');
         if (alertIcon && alertText) {
             alertIcon.className = `fas ${isOk ? 'fa-check-circle' : 'fa-exclamation-triangle'} icon`;
             alertIcon.style.color = isOk ? 'var(--good)' : 'var(--bad)';
             alertText.textContent = isOk ? 'APROBADO' : 'NO APROBADO';
-            document.querySelector('.alert-box:nth-child(2) .alert-content').style.borderLeftColor = isOk ? 'var(--good)' : 'var(--bad)';
+            if (alertSub) alertSub.textContent = isOk ? 'Cumple con los estándares mínimos.' : 'Requiere revisión detallada.';
+            if (alertBox) alertBox.style.borderLeftColor = isOk ? 'var(--good)' : 'var(--bad)';
         }
     }
     
@@ -481,6 +625,96 @@ function saveAsPDF(event) {
     });
 }
 
+async function saveToDatabase(event) {
+    const btn = event.currentTarget;
+    const originalHTML = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+    btn.disabled = true;
+
+    try {
+        const payload = {
+            vehicle: {
+                brand: document.getElementById('vehicleBrand').value,
+                line: document.getElementById('vehicleLine').value,
+                model: document.getElementById('vehicleModel').value,
+                plate: document.getElementById('vehiclePlate').value,
+                chassis: document.getElementById('vehicleChassis').value,
+                motor: document.getElementById('vehicleMotor').value,
+                mileage: document.getElementById('vehicleMileage').value,
+                color: document.getElementById('vehicleColor').value,
+            },
+            market: {
+                revistaMotor: cleanNumber(document.getElementById('marketValue').value),
+                fasecolda: cleanNumber(document.getElementById('fasecoldaValue').value),
+                peritajeYa: cleanNumber(document.getElementById('expertValue').value),
+            },
+            scores: calculateScores(),
+            globalScore: (() => {
+                const el = document.getElementById('mainScoreNumber');
+                if (!el) return calculateGlobalScore(calculateScores());
+                return parseInt(el.textContent) || 0;
+            })(),
+            observations: document.getElementById('observations').value,
+            photos: await collectPhotosAsBase64(),
+            evidence: collectEvidenceRows(),
+            createdAt: new Date().toISOString(),
+            version: '1.0',
+        };
+
+        console.log('📦 Payload listo para guardar:', payload);
+
+        // AWAIT SIMULADO
+        await new Promise(r => setTimeout(r, 900));
+
+        btn.innerHTML = '<i class="fas fa-check"></i> Guardado ✓';
+        btn.style.background = '#059669';
+        setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.style.background = '';
+            btn.disabled = false;
+        }, 2500);
+
+        alert('✅ Informe guardado correctamente.\n\n(Nota: configura Supabase en saveToDatabase para persistencia real).');
+    } catch (err) {
+        console.error(err);
+        btn.innerHTML = '<i class="fas fa-times"></i> Error';
+        btn.style.background = '#dc2626';
+        setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.style.background = '';
+            btn.disabled = false;
+        }, 2500);
+    }
+}
+
+function collectPhotosAsBase64() {
+    return new Promise(resolve => {
+        const ids = ['Front', 'Side', 'Rear', 'Engine'];
+        const out = {};
+        let pending = ids.length;
+        let done = false;
+
+        const finish = () => { if (done) return; done = true; resolve(out); };
+
+        ids.forEach(id => {
+            const input = document.getElementById(`photo${id}`);
+            if (!input || !input.files || !input.files[0]) {
+                if (--pending === 0) finish();
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                out[id.toLowerCase()] = e.target.result;
+                if (--pending === 0) finish();
+            };
+            reader.onerror = () => { if (--pending === 0) finish(); };
+            reader.readAsDataURL(input.files[0]);
+        });
+
+        if (pending === 0) finish();
+    });
+}
+
 function newEvaluation() {
     if (confirm('¿Iniciar nueva evaluación? Se perderán los datos.')) {
         document.getElementById('evaluationForm').reset();
@@ -490,7 +724,17 @@ function newEvaluation() {
         currentSection = 1;
         document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
         document.getElementById('section-1').classList.add('active');
-        document.getElementById('progressBar').style.width = '7.7%';
+        document.getElementById('progressBar').style.width = `${(1 / totalSections) * 100}%`;
+
+        ['Front', 'Side', 'Rear', 'Engine'].forEach(id => {
+            const p = document.getElementById(`preview${id}`);
+            if (p) { p.src = ''; p.style.display = 'none'; }
+        });
+
+        const evList = document.getElementById('evidenceList');
+        if (evList) evList.innerHTML = '';
+        evidenceCounter = 0;
+
         window.scrollTo(0, 0);
     }
 }
