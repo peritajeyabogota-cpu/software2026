@@ -1260,6 +1260,23 @@
                     <label for="observations">Observaciones del Perito:</label>
                     <textarea id="observations" rows="6" placeholder="Detalle todas las observaciones técnicas relevantes..."></textarea>
                 </div>
+
+                <!-- NUEVA SECCIÓN: EVIDENCIA ADICIONAL -->
+                <div class="form-group" style="border-top:2px solid var(--border-light); padding-top:20px; margin-top:20px;">
+                    <label style="font-size:16px; margin-bottom:12px;">
+                        <i class="fas fa-images" style="color:var(--primary);"></i>
+                        Evidencia Adicional (imágenes con descripción)
+                    </label>
+                    <p style="font-size:13px; color:var(--text-muted); margin-bottom:15px;">
+                        Agrega fotos adicionales del vehículo (daños, detalles, accesorios) con una descripción corta para cada una.
+                    </p>
+
+                    <div id="evidenceList"></div>
+
+                    <button type="button" class="btn" id="addEvidenceBtn" style="background:var(--primary); margin-top:10px;">
+                        <i class="fas fa-plus"></i> Agregar imagen
+                    </button>
+                </div>
                 
                 <div class="navigation">
                     <button type="button" class="btn btn-secondary" onclick="nextSection(12)">Anterior</button>
